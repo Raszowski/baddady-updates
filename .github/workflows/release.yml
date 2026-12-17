@@ -23,4 +23,6 @@ jobs:
           file="licznik-$version.cru"
           [[ $(sha256sum "$file" | cut -d' ' -f1) == "$(jq -er .sha256 wersja.json)" ]]
           [[ $(gh release view "v$version" --json isDraft --jq .isDraft) == true ]]
-          gh release upload "v$version" "$file" wersja.json
+          [[ "$(jq -er .version panel.json)" == "$version" ]]
+          [[ $(sha256sum baddaddywatch.exe | cut -d' ' -f1) == "$(jq -er .sha256 panel.json)" ]]
+          gh release upload "v$version" "$file" wersja.json panel.json baddaddywatch.exe Baddady-Rodzic-Setup.exe
