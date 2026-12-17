@@ -2,7 +2,7 @@
 
 [Wydania testowe](https://github.com/Raszowski/baddady-updates/releases) zawierają podpisany indeks `wersja.json` i pakiet `licznik-X.Y.Z.cru` dla licznika dziecka. Pliki pobiera i sprawdza aplikacja. Nie służą do pierwszej instalacji.
 
-Od wersji 3.4.2 przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”. Pobrany pakiet zostanie zastosowany przy kolejnym uruchomieniu licznika.
+Od wersji 3.4.2 przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”. Od 3.4.3 po weryfikacji paczki licznik uruchomi się ponownie bez hasła. W 3.4.2 trzeba uruchomić go ponownie ręcznie.
 
 Kod wydawcy od 3.4.1 — `87 34 04 78 66 3F 9F 43 EB CE 99 52`.
 
