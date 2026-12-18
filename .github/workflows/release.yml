@@ -1,28 +1,78 @@
-name: Podpisane aktualizacje
+name: Instalatory i podpisane aktualizacje
 on:
   push:
     branches: [main]
-    paths: [wersja.json]
+    paths:
+      - wersja.json
+      - panel.json
+      - licznik-*.cru
+      - baddaddywatch.exe
+      - Baddady-*-Setup.exe
+      - SHA256SUMS
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency: baddady-release
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Sprawdź sumę i dołącz pliki do przygotowanego szkicu
+      - name: Sprawdź oba pełne instalatory oraz pliki aktualizacji
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(jq -er .version wersja.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$(jq -er .version panel.json)" == "$version" ]]
+          [[ $(sha256sum "licznik-$version.cru" | cut -d' ' -f1) == "$(jq -er .sha256 wersja.json)" ]]
+          [[ $(sha256sum baddaddywatch.exe | cut -d' ' -f1) == "$(jq -er .sha256 panel.json)" ]]
+          sha256sum Baddady-Dziecko-Setup.exe Baddady-Rodzic-Setup.exe | diff -u SHA256SUMS -
+          temp=$(mktemp -d)
+          7z x -o"$temp/child" Baddady-Dziecko-Setup.exe
+          7z x -o"$temp/parent" Baddady-Rodzic-Setup.exe
+          child="$temp/child/"'$PLUGINSDIR'
+          cmp "$child/wersja.json" wersja.json
+          [[ $(sha256sum "$child/baddady.exe" | cut -d' ' -f1) == e9bb38a991d94f454aa64213bc7f94487a0850630fc960224bc49a89c20fb120 ]]
+          unzip -tq "$child/baddady2.0-x64-$version.zip"
+          cmp "$temp/parent/base/panel.json" panel.json
+          cmp "$temp/parent/base/baddaddywatch.exe" baddaddywatch.exe
+      - name: Dołącz komplet sześciu plików bez nadpisywania załączników
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           version=$(jq -er .version wersja.json)
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          file="licznik-$version.cru"
-          [[ $(sha256sum "$file" | cut -d' ' -f1) == "$(jq -er .sha256 wersja.json)" ]]
-          [[ $(gh release view "v$version" --json isDraft --jq .isDraft) == true ]]
-          [[ "$(jq -er .version panel.json)" == "$version" ]]
-          [[ $(sha256sum baddaddywatch.exe | cut -d' ' -f1) == "$(jq -er .sha256 panel.json)" ]]
-          gh release upload "v$version" "$file" wersja.json panel.json baddaddywatch.exe Baddady-Rodzic-Setup.exe
+          tag="v$version"
+          url=$(gh release view "$tag" --json apiUrl --jq .apiUrl)
+          release=$(gh api "$url")
+          [[ $(jq -r .tag_name <<< "$release") == "$tag" ]]
+          draft=$(jq -r .draft <<< "$release")
+          if [[ "$draft" != true ]]; then
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" == "$tag" ]]
+          fi
+          files=("licznik-$version.cru" wersja.json panel.json baddaddywatch.exe Baddady-Dziecko-Setup.exe Baddady-Rodzic-Setup.exe)
+          missing=()
+          for f in "${files[@]}"; do
+            digest=$(jq -r --arg f "$f" '.assets[] | select(.name == $f) | .digest // "unknown"' <<< "$release")
+            if [[ -z "$digest" ]]; then
+              # Po publikacji można wyłącznie uzupełnić brakujący instalator.
+              [[ "$draft" == true || "$f" == Baddady-*-Setup.exe ]]
+              missing+=("$f")
+            else
+              [[ "$digest" == "sha256:$(sha256sum "$f" | cut -d' ' -f1)" ]]
+            fi
+          done
+          if (( ${#missing[@]} )); then
+            gh release upload "$tag" "${missing[@]}"
+          fi
+          release=$(gh api "$url")
+          for f in "${files[@]}"; do
+            digest=$(jq -er --arg f "$f" '.assets[] | select(.name == $f and .state == "uploaded") | .digest' <<< "$release")
+            [[ "$digest" == "sha256:$(sha256sum "$f" | cut -d' ' -f1)" ]]
+            echo "OK $f"
+          done
