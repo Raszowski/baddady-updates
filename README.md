@@ -1,22 +1,33 @@
 # Baddady dla Windows
 
-> [!WARNING]
-> **Pobieranie i aktualizacje panelu rodzica 3.5.4 są czasowo wstrzymane.**
-> Podczas pobierania zgłoszono alert Microsoft Defender. Trwa weryfikacja. Nie uruchamiaj wcześniej pobranych plików panelu 3.5.4, także z archiwów źródłowych. Jeśli program antywirusowy zablokował plik, pozostaw go w kwarantannie.
-
 ## Szybkie pobieranie • Windows 10 i 11 x64
 
-| Komputer | Dostępność instalatora |
+| Komputer | Pełny instalator |
 |---|---|
+| Rodzica | **[Pobierz panel rodzica (.exe)](https://github.com/Raszowski/baddady-updates/releases/latest/download/Baddady-Rodzic-Setup.exe)** |
 | Dziecka | **[Pobierz licznik dziecka (.exe)](https://github.com/Raszowski/baddady-updates/releases/latest/download/Baddady-Dziecko-Setup.exe)** |
-| Rodzica | **Wstrzymano pobieranie oraz aktualizacje** |
 
-**Wersja testowa.** Wstrzymaj instalację do zakończenia testów Windows i wyjaśnienia wcześniejszego alertu Defendera dotyczącego pliku `panel.html` z wersji 2.9.0. Pliki EXE nie mają podpisu Authenticode.
+Każdy instalator zawiera wszystkie pliki potrzebne do pierwszej instalacji. [Sumy SHA-256](SHA256SUMS) · [Najnowsze wydanie](https://github.com/Raszowski/baddady-updates/releases/latest)
 
-Instalator dziecka zawiera podpisany pakiet ZIP i indeks wersji. Jest też dostępny [bezpośrednio z main](https://raw.githubusercontent.com/Raszowski/baddady-updates/main/Baddady-Dziecko-Setup.exe). [Suma SHA-256](SHA256SUMS)
+> [!WARNING]
+> **Panel 3.5.4 pozostaje wycofany po zgłoszeniu alertu Microsoft Defender.** Nie uruchamiaj wcześniej pobranego pliku 3.5.4. Jeśli system zablokuje plik, pozostaw go w kwarantannie i sprawdź nazwę wykrycia w Historii ochrony. Nie dodawaj wyjątków.
 
-## Aktualizacje licznika dziecka
+**Wydanie testowe dla Windows 10 i 11 x64.** Weryfikacja podpisu danych wydania i sum SHA-256 nie zastępuje skanowania. Pliki EXE nie mają podpisu Authenticode. Wcześniejszy alert dotyczący `panel.html` z wersji 2.9.0 nadal wymaga wyjaśnienia przed wdrożeniem produkcyjnym.
 
-W [wydaniu testowym](https://github.com/Raszowski/baddady-updates/releases/latest) pozostają pliki `wersja.json` i `licznik-3.5.4.cru`. Wstrzymanie dystrybucji panelu nie zmienia działania licznika dziecka.
+## Co się zmieniło w panelu 3.5.5
 
-Przy włączonych aktualizacjach projektu licznik od wersji 3.4.2 sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”. Od 3.4.3 po weryfikacji paczki licznik uruchomi się ponownie bez hasła. W 3.4.2 trzeba uruchomić go ponownie ręcznie.
+- Program startowy sprawdza podpis wydawcy, dokładną wersję oraz sumę SHA-256 zainstalowanego panelu. Ignoruje starsze kopie z katalogów aktualizacji.
+- Panel sprawdza dostępność nowych wydań po uruchomieniu i co 6 godzin. Pobiera wyłącznie podpisaną informację o wersji. O otwarciu strony wydania, pobraniu pliku i instalacji decydujesz samodzielnie.
+- Lista „Moje komputery” nadal odświeża statusy co 10 sekund. Brak odpowiedzi w ciągu 2,5 sekundy oznacza Offline. Błąd jednego komputera nie przerywa sprawdzania pozostałych.
+
+Pełny instalator rodzica 3.5.5 wymienia także program startowy. Samo odświeżenie aplikacji przez starszy program startowy nie wymienia tego składnika. Profile pozostają na tym samym koncie Windows. Licznik 3.5.3 i nowsze są zgodne z nowym panelem.
+
+Przejście z wersji sprzed 3.5.3 wymaga jednorazowej ponownej instalacji obu programów i potwierdzenia w liczniku kodu wydawcy `31 22 31 83 33 08 01 9A AE CD A5 49`.
+
+## Weryfikacja wydania 3.5.5
+
+Na testowej maszynie z Windows Server 2025 sprawdzono instalację panelu rodzica, sumy zainstalowanych plików, skrót w menu Start i uruchomienie okna R3.5.5. Microsoft Defender i ClamAV nie zgłosiły zagrożeń w sprawdzonych instalatorach. Wynik skanowania może się różnić na innym komputerze.
+
+## Aktualizacje
+
+Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.5.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.

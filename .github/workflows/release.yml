@@ -14,8 +14,8 @@ permissions:
   contents: write
 concurrency: baddady-release
 env:
-  # Do wyjaśnienia alertu dystrybucja panelu pozostaje wstrzymana.
-  PANEL_PAUSED: 'true'
+  # Ustaw true, aby czasowo publikować tylko licznik dziecka.
+  PANEL_PAUSED: 'false'
 jobs:
   publish:
     if: github.ref == 'refs/heads/main'
@@ -33,6 +33,7 @@ jobs:
           [[ $(sha256sum "licznik-$version.cru" | cut -d' ' -f1) == "$(jq -er .sha256 wersja.json)" ]]
           setups=(Baddady-Dziecko-Setup.exe)
           if [[ "$PANEL_PAUSED" == false ]]; then
+            [[ "$version" != 3.5.4 ]] || { echo "::error::Panel 3.5.4 pozostaje wycofany"; exit 1; }
             [[ "$(jq -er .version panel.json)" == "$version" ]]
             [[ $(sha256sum baddaddywatch.exe | cut -d' ' -f1) == "$(jq -er .sha256 panel.json)" ]]
             setups+=(Baddady-Rodzic-Setup.exe)
@@ -49,6 +50,9 @@ jobs:
           [[ $(sha256sum "$child/baddady.exe" | cut -d' ' -f1) == e9bb38a991d94f454aa64213bc7f94487a0850630fc960224bc49a89c20fb120 ]]
           unzip -tq "$child/baddady2.0-x64-$version.zip"
           if [[ "$PANEL_PAUSED" == false ]]; then
+            # Nie przywracaj wycofanych plików pod innym numerem wydania.
+            [[ $(sha256sum Baddady-Rodzic-Setup.exe | cut -d' ' -f1) != f619441f608a85f04e63e28b2d0fbccf17274d45c765de3d31db1373250276a2 ]]
+            [[ $(sha256sum baddaddywatch.exe | cut -d' ' -f1) != a12274909e1721e95c00aee532bd8089df7685d81ec505c0278308a25272093d ]]
             7z x -o"$temp/parent" Baddady-Rodzic-Setup.exe
             cmp "$temp/parent/base/panel.json" panel.json
             cmp "$temp/parent/base/baddaddywatch.exe" baddaddywatch.exe
