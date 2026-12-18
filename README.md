@@ -16,6 +16,12 @@ Linki powyżej prowadzą do najnowszego wydania. Oba instalatory są również d
 - [Dziecko — plik z main](https://raw.githubusercontent.com/Raszowski/baddady-updates/main/Baddady-Dziecko-Setup.exe)
 - [Rodzic — plik z main](https://raw.githubusercontent.com/Raszowski/baddady-updates/main/Baddady-Rodzic-Setup.exe)
 
+## Poprawka w panelu 3.5.4
+
+Panel pokazuje **Offline**, gdy nie może potwierdzić dostępności licznika w ciągu 2,5 sekundy. Przerwane połączenie z jednym komputerem nie wstrzymuje sprawdzania pozostałych. Lista odświeża się co 10 sekund.
+
+Zainstalowany panel 3.5.3 sprawdza aktualizacje przy starcie ze skrótu w menu Start lub na pulpicie. Po aktualizacji na pasku tytułu widać **R3.5.4**. Profile pozostają zapisane. Licznik 3.5.3 nadal działa z poprawionym panelem.
+
 ## Przejście ze starszej wersji
 
 Przy przejściu z wersji sprzed 3.5.3 trzeba jednorazowo zainstalować ponownie oba programy na tych samych kontach Windows i potwierdzić w ustawieniach licznika nowy kod wydawcy `31 22 31 83 33 08 01 9A AE CD A5 49`.
