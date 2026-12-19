@@ -14,20 +14,30 @@ Każdy instalator zawiera wszystkie pliki potrzebne do pierwszej instalacji. [Su
 
 **Wydanie testowe dla Windows 10 i 11 x64.** Weryfikacja podpisu danych wydania i sum SHA-256 nie zastępuje skanowania. Pliki EXE nie mają podpisu Authenticode. Wcześniejszy alert dotyczący `panel.html` z wersji 2.9.0 nadal wymaga wyjaśnienia przed wdrożeniem produkcyjnym.
 
-## Co się zmieniło w panelu 3.5.5
+## Archiwum offline w panelu 3.5.6
 
-- Program startowy sprawdza podpis wydawcy, dokładną wersję oraz sumę SHA-256 zainstalowanego panelu. Ignoruje starsze kopie z katalogów aktualizacji.
-- Panel sprawdza dostępność nowych wydań po uruchomieniu i co 6 godzin. Pobiera wyłącznie podpisaną informację o wersji. O otwarciu strony wydania, pobraniu pliku i instalacji decydujesz samodzielnie.
-- Lista „Moje komputery” nadal odświeża statusy co 10 sekund. Brak odpowiedzi w ciągu 2,5 sekundy oznacza Offline. Błąd jednego komputera nie przerywa sprawdzania pozostałych.
+1. Na komputerze rodzica zainstaluj panel i zaloguj się do zapisanego komputera dziecka, kiedy jest online. Poczekaj na komunikat pod limitem o zapisaniu ostatnich 30 dni.
+2. W „Moich komputerach” wybierz komputer i kliknij **Archiwum offline**. Jeśli hasło nie jest zapamiętane, wpisz je przed otwarciem archiwum.
+3. Wybierz dzień z listy. Zobaczysz czas korzystania z programów, zdarzenia Windows, sumy transferu i statystyki. Sprawdź godzinę ostatniego zapisu. W archiwum możesz tylko przeglądać dane.
 
-Pełny instalator rodzica 3.5.5 wymienia także program startowy. Samo odświeżenie aplikacji przez starszy program startowy nie wymienia tego składnika. Profile pozostają na tym samym koncie Windows. Licznik 3.5.3 i nowsze są zgodne z nowym panelem.
+Panel pobiera brakujące dni po zalogowaniu. Zapisuje też starsze dni otwierane ręcznie, do 90 ostatnio pobranych dni. Bieżący dzień może być niepełny. Sprawdzanie statusu Online / Offline co 10 sekund działa niezależnie od synchronizacji historii.
+
+Kopia jest szyfrowana przez Windows i powiązana z kontem rodzica, profilem, certyfikatem i hasłem. Każdy z dostępem do tego konta Windows może skorzystać z zapamiętanego hasła. Usunięcie komputera z listy usuwa również jego lokalne archiwum. Zmiana certyfikatu lub zmiana hasła z innego urządzenia rozpoczyna nową kopię po zalogowaniu.
+
+## Konfiguracja Internetu przy instalacji dziecka
+
+Na koncie dziecka zamknij licznik i uruchom **Baddady-Dziecko-Setup.exe**. Po instalacji Windows poprosi o zgodę administratora. PowerShell przygotuje regułę Zapory Windows i dwa zadania na żądanie. Nowa reguła jest wyłączona. Istniejąca blokada zachowa dotychczasowy stan.
+
+Blokada obejmuje wszystkie konta na komputerze. Konto dziecka może uruchomić te zadania również poza panelem. Po odmowie zgody licznik pozostanie zainstalowany. Aby ponowić konfigurację, zamknij licznik i uruchom pełny instalator ponownie. Sama aktualizacja CRU nie konfiguruje systemu.
 
 Przejście z wersji sprzed 3.5.3 wymaga jednorazowej ponownej instalacji obu programów i potwierdzenia w liczniku kodu wydawcy `31 22 31 83 33 08 01 9A AE CD A5 49`.
 
-## Weryfikacja wydania 3.5.5
+## Weryfikacja wydania 3.5.6
 
-Na testowej maszynie z Windows Server 2025 sprawdzono instalację panelu rodzica, sumy zainstalowanych plików, skrót w menu Start i uruchomienie okna R3.5.5. Microsoft Defender i ClamAV nie zgłosiły zagrożeń w sprawdzonych instalatorach. Wynik skanowania może się różnić na innym komputerze.
+Na maszynie testowej z Windows Server 2025 sprawdzono instalację panelu rodzica, sumy plików, skrót w menu Start i uruchomienie okna R3.5.6. Na Windows przetestowano również otwieranie archiwum offline. Testy konfiguracji Internetu symulowały zgodę, odmowę i działanie zapory. Nie zmieniano reguł zapory na maszynie testowej.
+
+Microsoft Defender i ClamAV nie zgłosiły zagrożeń w sprawdzonych instalatorach. Wynik skanowania może się różnić na innym komputerze.
 
 ## Aktualizacje
 
-Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.5.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.
+Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.6.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.

@@ -47,6 +47,7 @@ jobs:
           7z x -o"$temp/child" Baddady-Dziecko-Setup.exe
           child="$temp/child/"'$PLUGINSDIR'
           cmp "$child/wersja.json" wersja.json
+          test -s "$child/InternetSetup.exe"
           [[ $(sha256sum "$child/baddady.exe" | cut -d' ' -f1) == e9bb38a991d94f454aa64213bc7f94487a0850630fc960224bc49a89c20fb120 ]]
           unzip -tq "$child/baddady2.0-x64-$version.zip"
           if [[ "$PANEL_PAUSED" == false ]]; then
