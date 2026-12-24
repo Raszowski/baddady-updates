@@ -14,6 +14,14 @@ Każdy instalator zawiera wszystkie pliki potrzebne do pierwszej instalacji. [Su
 
 **Wydanie testowe dla Windows 10 i 11 x64.** Weryfikacja podpisu danych wydania i sum SHA-256 nie zastępuje skanowania. Pliki EXE nie mają podpisu Authenticode. Wcześniejszy alert dotyczący `panel.html` z wersji 2.9.0 nadal wymaga wyjaśnienia przed wdrożeniem produkcyjnym.
 
+## Aktualizacje w panelu rodzica
+
+Po przejściu na R3.5.9 kliknij **Sprawdź aktualizacje** w prawym górnym rogu. Przycisk jest widoczny na liście komputerów i po zalogowaniu, także przy bezpośrednim uruchomieniu pliku EXE.
+
+Gdy pojawi się nowsze wydanie, potwierdź pobranie. Panel sprawdzi podpis wydawcy i sumę SHA-256, uruchomi nową wersję i zamknie poprzednie okno. Zapisane komputery i hasła zostaną na tym samym koncie Windows. Przy starcie i co 6 godzin program sprawdza tylko informację o wersji. Do pracy offline nie jest potrzebne połączenie z GitHubem.
+
+**Przejście z R3.5.8 lub starszej wersji** wymaga jeszcze jednego ręcznego uruchomienia instalatora rodzica. Zamknij panel, uruchom instalator na tym samym koncie Windows i otwórz panel ze skrótu. Kolejne zgodne aktualizacje zainstalujesz bezpośrednio w panelu. Licznik dziecka aktualizuje się osobno.
+
 ## Internet według programu
 
 Zaktualizuj panel rodzica i licznik na każdym komputerze, który chcesz sprawdzić.
@@ -46,10 +54,10 @@ Blokada obejmuje wszystkie konta na komputerze. Konto dziecka może uruchomić t
 
 Przejście z wersji sprzed 3.5.3 wymaga jednorazowej ponownej instalacji obu programów i potwierdzenia w liczniku kodu wydawcy `31 22 31 83 33 08 01 9A AE CD A5 49`.
 
-## Weryfikacja wydania 3.5.8
+## Weryfikacja wydania 3.5.9
 
-Testy Windows potwierdziły instalację panelu, sumy plików, skrót w menu Start oraz uruchomienie okna R3.5.8. Microsoft Defender nie zgłosił zagrożeń podczas skanowania obu instalatorów na maszynie testowej. Wynik może się różnić na innym komputerze.
+Testy Windows potwierdziły instalację panelu, sumy plików, skrót w menu Start oraz uruchomienie okna R3.5.9. Potwierdzono też start podpisanej aktualizacji i ponowne otwarcie lokalnej kopii. Microsoft Defender nie zgłosił zagrożeń podczas skanowania obu instalatorów na maszynie testowej. Wynik może się różnić na innym komputerze.
 
 ## Aktualizacje
 
-Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.8.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.
+Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.9.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.
