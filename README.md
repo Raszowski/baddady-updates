@@ -14,11 +14,19 @@ Każdy instalator zawiera wszystkie pliki potrzebne do pierwszej instalacji. [Su
 
 **Wydanie testowe dla Windows 10 i 11 x64.** Weryfikacja podpisu danych wydania i sum SHA-256 nie zastępuje skanowania. Pliki EXE nie mają podpisu Authenticode. Wcześniejszy alert dotyczący `panel.html` z wersji 2.9.0 nadal wymaga wyjaśnienia przed wdrożeniem produkcyjnym.
 
+## Internet według programu
+
+Zaktualizuj panel rodzica i licznik na każdym komputerze, który chcesz sprawdzić.
+
+1. Na komputerze dziecka otwórz licznik, kliknij **Pomiar TCP**, wpisz hasło rodzica i zatwierdź zgodę administratora Windows. Pozostaw okno pomiaru otwarte. Po ponownym uruchomieniu licznika powtórz ten krok.
+2. W panelu rodzica wybierz komputer i otwórz **Internet**. Po kilku sekundach zobaczysz osobno pobieranie i wysyłanie, od największego łącznego transferu. W przeglądarce lista jest pod wykresem.
+3. W panelu Windows kliknij **Pokaż zużycie**, aby zobaczyć historię całego komputera.
+
+Lista obejmuje do 30 programów i publiczne połączenia TCP obecne w dwóch kolejnych próbkach. Pomija UDP, QUIC i krótkie połączenia. Wykres obejmuje również ruch lokalny. Po zamknięciu okna pomiaru nowe połączenia nie będą mierzone.
+
 ## Wyszukiwanie programów w wersji 3.5.7
 
 Kliknij lupę przed nazwą aplikacji w zakładce **Programy** lub **Statystyki**. Google wyszuka informacje o pliku bez ścieżki z komputera dziecka. W panelu Windows możesz też zaznaczyć aplikację w zakładce **Programy** i nacisnąć Ctrl+F. Dwuklik w nazwę nadal pokazuje godziny uruchomień.
-
-W zainstalowanym panelu kliknij **Zobacz R3.5.7** i na stronie wydania pobierz instalator rodzica. Żeby korzystać z lupy w panelu przeglądarkowym, zaktualizuj licznik dziecka.
 
 ## Archiwum offline w panelu 3.5.6
 
@@ -38,10 +46,10 @@ Blokada obejmuje wszystkie konta na komputerze. Konto dziecka może uruchomić t
 
 Przejście z wersji sprzed 3.5.3 wymaga jednorazowej ponownej instalacji obu programów i potwierdzenia w liczniku kodu wydawcy `31 22 31 83 33 08 01 9A AE CD A5 49`.
 
-## Weryfikacja wydania 3.5.7
+## Weryfikacja wydania 3.5.8
 
-Testy Windows potwierdziły instalację panelu, sumy plików, skrót w menu Start oraz uruchomienie okna R3.5.7. Microsoft Defender nie zgłosił zagrożeń podczas skanowania obu instalatorów na maszynie testowej. Wynik może się różnić na innym komputerze.
+Testy Windows potwierdziły instalację panelu, sumy plików, skrót w menu Start oraz uruchomienie okna R3.5.8. Microsoft Defender nie zgłosił zagrożeń podczas skanowania obu instalatorów na maszynie testowej. Wynik może się różnić na innym komputerze.
 
 ## Aktualizacje
 
-Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.7.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.
+Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.8.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.
