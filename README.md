@@ -14,6 +14,16 @@ Każdy instalator zawiera wszystkie pliki potrzebne do pierwszej instalacji. [Su
 
 **Wydanie testowe dla Windows 10 i 11 x64.** Weryfikacja podpisu danych wydania i sum SHA-256 nie zastępuje skanowania. Pliki EXE nie mają podpisu Authenticode. Wcześniejszy alert dotyczący `panel.html` z wersji 2.9.0 nadal wymaga wyjaśnienia przed wdrożeniem produkcyjnym.
 
+## Strony internetowe w panelu Windows od 3.5.11
+
+1. W panelu rodzica kliknij **Sprawdź aktualizacje**. Zaktualizuj również licznik dziecka. Przy włączonych aktualizacjach projektu licznik pobierze podpisany pakiet automatycznie.
+2. Przy pierwszym uruchomieniu nowej wersji na koncie dziecka potwierdź udostępnianie historii domen. Licznik zapamięta wybór na tym koncie. Stan widać w oknie i na ikonie obok zegara. Opcja **Historia domen dla rodzica** pozwala zmienić decyzję. Ponowne włączenie rozpoczyna nowy okres udostępniania.
+3. Połącz się z wybranym komputerem w sieci domowej. Otwórz **Strony internetowe** i wybierz dzień. Wpisz fragment domeny lub nazwę przeglądarki w filtrze. Panel odświeża listę automatycznie i pokazuje do 1000 najnowszych wizyt z danego dnia według zegara komputera dziecka.
+
+Funkcja działa bez wtyczek. Korzysta ze zwykłej historii w standardowych profilach Edge, Chrome, Brave i Firefox na bieżącym koncie Windows. Pokazuje domenę, godzinę i przeglądarkę od chwili zgody. Wpis w historii może wynikać z przekierowania lub odświeżenia. Nie potwierdza czasu spędzonego na stronie.
+
+Przeglądarka może czasowo blokować odczyt. Wtedy panel pokaże komunikat i ponowi próbę, a część wizyt może być widoczna dopiero po zamknięciu przeglądarki. Raport nie obejmuje sesji prywatnych ani usuniętych wpisów. Licznik nie przesyła ścieżek, parametrów wyszukiwania, tytułów ani zrzutów ekranu. Baddady nie tworzy kopii historii stron. Zakładka jest dostępna tylko przy połączeniu z licznikiem.
+
 ## Automatyczny pomiar TCP od 3.5.10
 
 Na standardowym koncie dziecka zamknij poprzedni licznik i uruchom **Baddady-Dziecko-Setup.exe**. Zatwierdź jednorazową konfigurację jako administrator Windows. Pełny pakiet dodaje widoczny licznik do Autostartu i instaluje usługę **Baddady TCP**. Przy pierwszym uruchomieniu ustaw hasło rodzica i zatwierdź aktualizacje projektu, jeśli chcesz je otrzymywać.
@@ -54,10 +64,10 @@ Blokada obejmuje wszystkie konta na komputerze. Konto dziecka może uruchomić t
 
 Przejście z wersji sprzed 3.5.3 wymaga jednorazowej ponownej instalacji obu programów i potwierdzenia w liczniku kodu wydawcy `31 22 31 83 33 08 01 9A AE CD A5 49`.
 
-## Weryfikacja wydania 3.5.10
+## Weryfikacja wydania 3.5.11
 
-Testy Windows potwierdziły instalację panelu, sumy plików, skrót w menu Start oraz uruchomienie okna R3.5.10. Sprawdzono instalację, ponowny start i usunięcie usługi oraz odczyt liczników TCP w Windows. Potwierdzono też start podpisanej aktualizacji i ponowne otwarcie lokalnej kopii. Microsoft Defender nie zgłosił zagrożeń podczas skanowania obu instalatorów na maszynie testowej. Wynik może się różnić na innym komputerze.
+Testy Windows potwierdziły instalację panelu, sumy plików, skrót w menu Start oraz uruchomienie okna R3.5.11. Sprawdzono nową zakładkę, filtry i odczyt przykładowego profilu Edge w pakiecie dziecka. Sprawdzono instalację, ponowny start i usunięcie usługi oraz odczyt liczników TCP w Windows. Potwierdzono też start podpisanej aktualizacji i ponowne otwarcie lokalnej kopii. Microsoft Defender nie zgłosił zagrożeń podczas skanowania obu instalatorów na maszynie testowej. Wynik może się różnić na innym komputerze.
 
 ## Aktualizacje
 
-Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.10.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.
+Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.11.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.
