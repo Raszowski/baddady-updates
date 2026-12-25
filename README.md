@@ -14,14 +14,24 @@ Każdy instalator zawiera wszystkie pliki potrzebne do pierwszej instalacji. [Su
 
 **Wydanie testowe dla Windows 10 i 11 x64.** Weryfikacja podpisu danych wydania i sum SHA-256 nie zastępuje skanowania. Pliki EXE nie mają podpisu Authenticode. Wcześniejszy alert dotyczący `panel.html` z wersji 2.9.0 nadal wymaga wyjaśnienia przed wdrożeniem produkcyjnym.
 
-## Zrzuty ekranu od 3.5.12
+## Licznik i udostępnianie w wersji 3.5.14
 
-Po instalacji lub aktualizacji obu programów połącz się z licznikiem i wybierz Zrzuty ekranu → Zrób zrzut. Licznik wyświetli przez 4 sekundy powiadomienie i automatycznie wykona jeden zrzut. Dziecko nie musi niczego potwierdzać. Obraz głównego monitora (JPEG do 3840 × 2160) trafia przez TLS bezpośrednio do panelu. Licznik nie zapisuje obrazu na dysku. Panel szyfruje pliki dla bieżącego konta Windows w %LOCALAPPDATA%\Baddady\Zrzuty, osobno według certyfikatu komputera. Kliknij miniaturę, aby powiększyć lub usunąć obraz. Data i godzina dotyczą odbioru na komputerze rodzica.
+Główne okno dziecka pokazuje pozostały czas, czas wykorzystany dzisiaj i dzienny limit. Kliknij dwukrotnie „Co może rodzic?” w prawym górnym rogu. Z klawiatury wybierz link klawiszem Tab i naciśnij Enter. W „Uprawnieniach” znajdziesz opis funkcji oraz ustawienia historii domen i dodatkowych monitorów. „Połączenie” pokazuje adres i kod parowania. „Ustawienia” zawierają aktualizacje i odinstalowanie.
+
+Po zalogowaniu w panelu rodzica pasek „Udostępnianie” pokazuje osobno stan historii domen i dodatkowych monitorów. Przy wyłączeniu opcji w trakcie sesji panel pokazuje też komunikat z godziną wykrycia zmiany. Panel sprawdza stan przy odświeżaniu, zwykle co 5 sekund. „Brak danych” oznacza brak aktualnego odczytu lub starszą wersję licznika. Informacja dotyczy bieżących ustawień, niezależnie od daty wybranej w panelu. Sam odczyt stanu nie pobiera historii ani obrazów.
+
+## Zrzuty ekranu z wielu monitorów
+
+1. Zainstaluj lub zaktualizuj oba programy. Domyślnie licznik udostępnia ekran główny. Aby uwzględnić pozostałe ekrany, w liczniku dziecka otwórz „Co może rodzic?” → „Uprawnienia” i zaznacz „Udostępniaj rodzicowi także dodatkowe monitory”. Wybór zostaje na tym koncie Windows i można go zmienić w każdej chwili.
+2. W panelu rodzica połącz się z komputerem, otwórz „Zrzuty ekranu” za „Stronami internetowymi” i wybierz „Zrób zrzut”. Na każdym udostępnianym ekranie przez 4 sekundy widać pasek z ikoną. Nie trzeba potwierdzać pojedynczych zrzutów. Po potwierdzeniu zapisu całego zestawu przez panel ikona zaświeci się na zielono na sekundę.
+3. Każdy monitor ma osobną miniaturę z tą samą datą i godziną odbioru. Ekran 1 to główny monitor. Kolejne są numerowane od lewej do prawej, a przy tej samej pozycji od góry do dołu. Kliknij miniaturę, aby powiększyć lub usunąć obraz.
+
+Obrazy trafiają bezpośrednio do panelu przez TLS. Licznik nie zapisuje ich na dysku. Panel szyfruje pliki dla bieżącego konta Windows w %LOCALAPPDATA%\Baddady\Zrzuty, osobno według certyfikatu komputera. Obsługiwanych jest do 8 ekranów rozszerzonego pulpitu (do 48 mln pikseli wraz z przerwami). Plik JPEG ma do 3840 × 2160 pikseli lub 2160 × 3840 w pionie, do 6 MB na ekran i 18 MB łącznie. Przy klonowaniu monitorów Windows pokazuje jeden obraz. Starsze wersje 3.5.12 obsługują tylko główny monitor bez zielonego potwierdzenia.
 
 ## Strony internetowe w panelu Windows od 3.5.11
 
 1. W panelu rodzica kliknij **Sprawdź aktualizacje**. Zaktualizuj również licznik dziecka. Przy włączonych aktualizacjach projektu licznik pobierze podpisany pakiet automatycznie.
-2. Przy pierwszym uruchomieniu nowej wersji na koncie dziecka potwierdź udostępnianie historii domen. Licznik zapamięta wybór na tym koncie. Stan widać w oknie i na ikonie obok zegara. Opcja **Historia domen dla rodzica** pozwala zmienić decyzję. Ponowne włączenie rozpoczyna nowy okres udostępniania.
+2. Przy pierwszym uruchomieniu nowej wersji na koncie dziecka potwierdź udostępnianie historii domen. Licznik zapamięta wybór na tym koncie. Stan widać w „Uprawnieniach” i na ikonie obok zegara. Opcja **Historia domen dla rodzica** pozwala zmienić decyzję. Ponowne włączenie rozpoczyna nowy okres udostępniania.
 3. Połącz się z wybranym komputerem w sieci domowej. Otwórz **Strony internetowe** i wybierz dzień. Wpisz fragment domeny lub nazwę przeglądarki w filtrze. Panel odświeża listę automatycznie i pokazuje do 1000 najnowszych wizyt z danego dnia według zegara komputera dziecka.
 
 Funkcja działa bez wtyczek. Korzysta ze zwykłej historii w standardowych profilach Edge, Chrome, Brave i Firefox na bieżącym koncie Windows. Pokazuje domenę, godzinę i przeglądarkę od chwili zgody. Wpis w historii może wynikać z przekierowania lub odświeżenia. Nie potwierdza czasu spędzonego na stronie.
@@ -68,10 +78,10 @@ Blokada obejmuje wszystkie konta na komputerze. Konto dziecka może uruchomić t
 
 Przejście z wersji sprzed 3.5.3 wymaga jednorazowej ponownej instalacji obu programów i potwierdzenia w liczniku kodu wydawcy `31 22 31 83 33 08 01 9A AE CD A5 49`.
 
-## Weryfikacja wydania 3.5.12
+## Weryfikacja wydania 3.5.14
 
-Testy Windows objęły instalację i start panelu, powiadomienie i wykonanie pojedynczego zrzutu, szyfrowanie obrazów oraz przeglądanie galerii. Microsoft Defender nie zgłosił zagrożeń podczas skanowania obu instalatorów na maszynie testowej. Wynik może się różnić na innym komputerze.
+Na Windows sprawdzono uproszczony licznik, dwuklik, pasek udostępniania, instalację, uruchomienie i aktualizację panelu, położenie zakładki, zaszyfrowaną galerię, wykonanie zrzutu oraz zielony sygnał po potwierdzeniu odbioru. Test przez TLS wykorzystał trzy symulowane monitory, w tym pionowy. Microsoft Defender nie zgłosił zagrożeń podczas skanowania obu instalatorów na maszynie testowej. Wynik może się różnić na innym komputerze.
 
 ## Aktualizacje
 
-Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.12.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.
+Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.14.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.
