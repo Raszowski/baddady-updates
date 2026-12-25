@@ -14,16 +14,22 @@ Każdy instalator zawiera wszystkie pliki potrzebne do pierwszej instalacji. [Su
 
 **Wydanie testowe dla Windows 10 i 11 x64.** Weryfikacja podpisu danych wydania i sum SHA-256 nie zastępuje skanowania. Pliki EXE nie mają podpisu Authenticode. Wcześniejszy alert dotyczący `panel.html` z wersji 2.9.0 nadal wymaga wyjaśnienia przed wdrożeniem produkcyjnym.
 
-## Licznik i udostępnianie w wersji 3.5.15
+## Licznik i udostępnianie w wersji 3.5.16
 
 Główne okno dziecka pokazuje pozostały czas, czas wykorzystany dzisiaj i dzienny limit. Kliknij dwukrotnie „Co może rodzic?” w prawym górnym rogu. Z klawiatury wybierz link klawiszem Tab i naciśnij Enter. W „Uprawnieniach” znajdziesz opis funkcji oraz ustawienia historii domen i dodatkowych monitorów. „Połączenie” pokazuje adres i kod parowania. „Ustawienia” zawierają aktualizacje i odinstalowanie.
 
 Po zalogowaniu w panelu rodzica pasek „Udostępnianie” pokazuje osobno stan historii domen i dodatkowych monitorów. Przy wyłączeniu opcji w trakcie sesji panel pokazuje też komunikat z godziną wykrycia zmiany. Panel sprawdza stan przy odświeżaniu, zwykle co 5 sekund. „Brak danych” oznacza brak aktualnego odczytu lub starszą wersję licznika. Informacja dotyczy bieżących ustawień, niezależnie od daty wybranej w panelu. Sam odczyt stanu nie pobiera historii ani obrazów.
 
+## Wyłączenie komputera dziecka
+
+1. Zaktualizuj oba programy do wersji 3.5.16 lub nowszej. Zaloguj się do właściwego komputera w panelu rodzica. Kliknij „Wyłącz komputer” obok daty. Sprawdź nazwę i adres komputera, a następnie potwierdź wyłączenie. W archiwum offline ta funkcja jest niedostępna.
+2. Licznik pokaże dziecku ostrzeżenie i odliczy 60 sekund na zapisanie pracy. Wyłączenie możesz odwołać przyciskiem „Anuluj” w panelu rodzica lub „Anuluj wyłączenie” na komputerze dziecka. Samo zamknięcie panelu rodzica nie odwołuje polecenia.
+3. Po odliczeniu licznik poprosi Windows o zamknięcie systemu. Programy z niezapisaną pracą mogą wstrzymać wyłączenie. Utrata połączenia z licznikiem nie potwierdza wyłączenia komputera.
+
 ## Zrzuty ekranu z wielu monitorów
 
 1. Zainstaluj lub zaktualizuj oba programy. Po pierwszym uruchomieniu z kilkoma ekranami licznik zapyta o udostępnianie wszystkich monitorów, jeśli na koncie Windows nie ma jeszcze zapisanego wyboru. Po wybraniu „Tak” następne zrzuty obejmą dodatkowe monitory. Bez zgody udostępniany jest tylko ekran główny. Aktualizacja zachowuje wcześniejszy wybór. W liczniku dziecka możesz go zmienić w „Co może rodzic?” → „Uprawnienia”.
-2. W panelu rodzica połącz się z komputerem, otwórz „Zrzuty ekranu” za „Stronami internetowymi” i wybierz „Zrób zrzut”. Przez 4 sekundy przed zrzutem w prawym dolnym rogu każdego udostępnianego ekranu widać żółtą ikonę monitora i informację o pobieraniu obrazu przez rodzica. Powiadomienie nie wyświetla adresu IP i nie wymaga kliknięcia. Po potwierdzeniu zapisu całego zestawu przez panel na 0,5 sekundy pojawia się zielona kropka.
+2. W panelu rodzica połącz się z komputerem, otwórz „Zrzuty ekranu” za „Stronami internetowymi” i wybierz „Zrób zrzut”. Przez 4 sekundy przed zrzutem w prawym dolnym rogu każdego udostępnianego ekranu widać żółtą ikonę monitora z napisem „Zrzut ekranu”. Powiadomienie nie wyświetla adresu IP i nie wymaga kliknięcia. Po potwierdzeniu zapisu całego zestawu przez panel na 0,5 sekundy pojawia się sama zielona kropka.
 3. Każdy monitor ma osobną miniaturę z tą samą datą i godziną odbioru. Ekran 1 to główny monitor. Kolejne są numerowane od lewej do prawej, a przy tej samej pozycji od góry do dołu. Kliknij miniaturę, aby powiększyć lub usunąć obraz.
 
 Obrazy trafiają bezpośrednio do panelu przez TLS. Licznik nie zapisuje ich na dysku. Panel szyfruje pliki dla bieżącego konta Windows w %LOCALAPPDATA%\Baddady\Zrzuty, osobno według certyfikatu komputera. Obsługiwanych jest do 8 ekranów rozszerzonego pulpitu (do 48 mln pikseli wraz z przerwami). Plik JPEG ma do 3840 × 2160 pikseli lub 2160 × 3840 w pionie, do 6 MB na ekran i 18 MB łącznie. Przy klonowaniu monitorów Windows pokazuje jeden obraz. Starsze wersje 3.5.12 obsługują tylko główny monitor bez zielonego potwierdzenia.
@@ -78,10 +84,10 @@ Blokada obejmuje wszystkie konta na komputerze. Konto dziecka może uruchomić t
 
 Przejście z wersji sprzed 3.5.3 wymaga jednorazowej ponownej instalacji obu programów i potwierdzenia w liczniku kodu wydawcy `31 22 31 83 33 08 01 9A AE CD A5 49`.
 
-## Weryfikacja wydania 3.5.15
+## Weryfikacja wydania 3.5.16
 
-Na Windows sprawdzono uproszczony licznik, dwuklik, pasek udostępniania, instalację, uruchomienie i aktualizację panelu, położenie zakładki, zaszyfrowaną galerię, wykonanie zrzutu, pozycję powiadomienia, zachowanie aktywności okna testowego i zieloną kropkę po potwierdzeniu odbioru. Test przez TLS wykorzystał trzy symulowane monitory, w tym pionowy. Microsoft Defender nie zgłosił zagrożeń podczas skanowania obu instalatorów na maszynie testowej. Wynik może się różnić na innym komputerze.
+Na Windows sprawdzono instalację, uruchomienie panelu, przycisk wyłączenia, odliczanie w panelu oraz anulowanie na komputerze dziecka. W testach automatycznych wywołanie zamknięcia Windows zastąpiono symulacją. Sprawdzono też położenie ostrzeżenia „Zrzut ekranu”, zachowanie aktywności okna testowego i zieloną kropkę po potwierdzeniu odbioru. Test przez TLS wykorzystał trzy symulowane monitory, w tym pionowy. Microsoft Defender nie zgłosił zagrożeń podczas skanowania obu instalatorów na maszynie testowej. Wynik może się różnić na innym komputerze.
 
 ## Aktualizacje
 
-Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.15.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.
+Pliki `panel.json` i `baddaddywatch.exe` są przeznaczone dla panelu. Pliki `wersja.json` i `licznik-3.5.16.cru` obsługują aktualizacje licznika. Przy włączonych aktualizacjach projektu licznik sprawdza GitHub przy starcie i co sześć godzin. Można też wybrać „Sprawdź teraz”.
